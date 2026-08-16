@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Painel Alternável por 2 Cliques</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: #222;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        #tela {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(#1a1a1a, #333);
+            position: relative;
+        }
+
+        /* Painel */
+        #painel {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 280px;
+            background: rgba(40, 40, 40, 0.95);
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            z-index: 999;
+            padding: 20px;
+            display: none; /* começa escondido */
+            flex-direction: column;
+            gap: 12px;
+            backdrop-filter: blur(5px);
+        }
+
+        #painel h3 {
+            color: white;
+            text-align: center;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #444;
+            padding-bottom: 8px;
+        }
+
+        .btn-funcao {
+            padding: 14px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-funcao:hover {
+            background: #2980b9;
+        }
+        .btn-funcao.danger {
+            background: #e74c3c;
+        }
+        .btn-funcao.danger:hover {
+            background: #c0392b;
+        }
+    </style>
+</head>
+<body>
+    <div id="tela">
+        <div id="painel">
+            <h3>Painel de Funções</h3>
+            <button class="btn-funcao" onclick="funcao1()">🚀 Função 1</button>
+            <button class="btn-funcao" onclick="funcao2()">⚡ Função 2</button>
+            <button class="btn-funcao" onclick="funcao3()">🎮 Função 3</button>
+            <button class="btn-funcao danger" onclick="esconderPainel()">❌ Fechar</button>
+        </div>
+    </div>
+
+    <script>
+        const painel = document.getElementById('painel');
+        let contador = 0;
+        let ultimoClique = 0;
+        const janelaTempo = 500; // meio segundo entre os 2 cliques
+
+        // Dois cliques rápidos = alterna painel
+        document.addEventListener('click', (e) => {
+            // Ignora cliques dentro do painel
+            if (painel.contains(e.target)) return;
+
+            const agora = Date.now();
+            if (agora - ultimoClique > janelaTempo) {
+                contador = 0;
+            }
+            ultimoClique = agora;
+            contador++;
+
+            if (contador === 2) {
+                alternarPainel();
+                contador = 0;
+            }
+        });
+
+        function alternarPainel() {
+            const visivel = painel.style.display === 'flex';
+            painel.style.display = visivel ? 'none' : 'flex';
+        }
+
+        function esconderPainel() {
+            painel.style.display = 'none';
+        }
+
+        // Suas funções — troque pelo que precisar
+        function funcao1() {
+            alert('Função 1 ativada!');
+        }
+        function funcao2() {
+            document.getElementById('tela').style.background = 'linear-gradient(#ff4444, #ff8800)';
+        }
+        function funcao3() {
+            document.getElementById('tela').style.background = 'linear-gradient(#1a1a1a, #333)';
+        }
+    </script>
+</body>
+</html>
